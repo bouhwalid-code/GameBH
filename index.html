@@ -1,120 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guess the Number</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Kareem</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #172554;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .game {
-      background: white;
-      padding: 35px;
-      border-radius: 15px;
-      text-align: center;
-      width: 320px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #07152e, #142d50);
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
 
-    h1 { color: #2563eb; }
+.card {
+  max-width: 500px;
+  width: 100%;
+  padding: 35px 25px;
+  border: 2px solid #d8b45a;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 35px rgba(218,180,90,0.2);
+}
 
-    input {
-      padding: 12px;
-      width: 80%;
-      font-size: 18px;
-      margin: 10px;
-    }
+.moon {
+  font-size: 65px;
+  color: #f4d47a;
+  animation: glow 2s infinite alternate;
+}
 
-    button {
-      padding: 12px 20px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      margin: 5px;
-    }
+h1 {
+  color: #f4d47a;
+  font-size: 42px;
+  margin: 15px 0;
+}
 
-    #message {
-      color: #172554;
-      margin-top: 20px;
-    }
-  </style>
+.arabic {
+  font-size: 30px;
+  direction: rtl;
+  color: #f4d47a;
+}
+
+.photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #e5c36b;
+  margin: 20px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+button {
+  background: #e5c36b;
+  color: #07152e;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px gold; }
+  to { text-shadow: 0 0 25px gold; }
+}
+</style>
 </head>
 
 <body>
-  <div class="game">
-    <h1>🎮 Guess the Number</h1>
 
-    <p>Guess a number between 1 and 100.</p>
+<div class="card">
 
-    <input
-      type="number"
-      id="guess"
-      min="1"
-      max="100"
-      placeholder="Your number"
-    >
+  <div class="moon">☪</div>
 
-    <br>
+  <h1>Ramadan Kareem</h1>
 
-    <button onclick="checkGuess()">Check</button>
-    <button onclick="restart()">Restart</button>
-
-    <h3 id="message">Good luck!</h3>
-
-    <p>Attempts: <span id="attempts">0</span></p>
+  <div class="arabic">
+    رمضان كريم
   </div>
 
-  <script>
-    let secret = Math.floor(Math.random() * 100) + 1;
-    let attempts = 0;
-    let finished = false;
+  <img
+    src="my-picture.jpg"
+    alt="My picture"
+    class="photo"
+  >
 
-    function checkGuess() {
-      const input = document.getElementById("guess");
-      const number = Number(input.value);
-      const message = document.getElementById("message");
+  <p>
+    May this holy month bring you
+    peace, happiness, blessings
+    and success.
+  </p>
 
-      if (finished) return;
+  <p class="arabic">
+    تقبل الله منا ومنكم صالح الأعمال
+  </p>
 
-      if (input.value === "" || number < 1 || number > 100) {
-        message.textContent = "Enter a number from 1 to 100!";
-        return;
-      }
+  <button onclick="showMessage()">
+    Send my wishes ✨
+  </button>
 
-      attempts++;
-      document.getElementById("attempts").textContent = attempts;
+  <p id="message"></p>
 
-      if (number === secret) {
-        message.textContent = "🎉 Congratulations! You won!";
-        finished = true;
-      } else if (number > secret) {
-        message.textContent = "Too high! Try again.";
-      } else {
-        message.textContent = "Too low! Try again.";
-      }
+</div>
 
-      input.value = "";
-    }
+<script>
+function showMessage() {
+  document.getElementById("message").textContent =
+    "Wishing you and your family a blessed Ramadan! 🌙";
+}
+</script>
 
-    function restart() {
-      secret = Math.floor(Math.random() * 100) + 1;
-      attempts = 0;
-      finished = false;
-
-      document.getElementById("attempts").textContent = "0";
-      document.getElementById("message").textContent = "Good luck!";
-      document.getElementById("guess").value = "";
-    }
-  </script>
 </body>
 </html>
