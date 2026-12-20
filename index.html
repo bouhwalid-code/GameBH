@@ -9,45 +9,48 @@
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>Maintenance Dashboard</h1>
+    <h1>Maintenance Dashboard</h1>
 
-        <div class="buttons">
-            <label for="excelFile" class="upload-btn">
-                Upload Excel
-            </label>
-            <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+    <!-- BUTTONS -->
+    <div class="buttons">
+        <label for="excelFile" class="upload-btn">
+            Upload Excel
+        </label>
 
-            <button id="cleanBtn">Clean List</button>
+        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+
+        <button id="cleanBtn">Clean List</button>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="searches">
+        <input type="text" id="searchInput"
+               placeholder="Search in Excel table...">
+
+        <input type="number" id="weekSearch"
+               placeholder="Search by week...">
+    </div>
+
+    <!-- EXCEL DISPLAY -->
+    <div class="excel-display">
+
+        <h2>Maintenance Records</h2>
+
+        <div class="table-container">
+            <table id="excelTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
         </div>
-
-        <div class="searches">
-            <input type="text" id="searchInput"
-                   placeholder="Search in table...">
-
-            <input type="number" id="weekSearch"
-                   placeholder="Search by week...">
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Week</th>
-                    <th>Date</th>
-                    <th>Machine</th>
-                    <th>Intervention</th>
-                    <th>Type</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-            </tbody>
-        </table>
 
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-    <script src="script.js"></script>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
