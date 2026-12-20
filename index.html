@@ -1,130 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saha remdankom</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #07152e, #142d50);
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-
-.card {
-  max-width: 500px;
-  width: 100%;
-  padding: 35px 25px;
-  border: 2px solid #d8b45a;
-  border-radius: 25px;
-  background: rgba(255,255,255,0.06);
-  box-shadow: 0 0 35px rgba(218,180,90,0.2);
-}
-
-.moon {
-  font-size: 65px;
-  color: #f4d47a;
-  animation: glow 2s infinite alternate;
-}
-
-h1 {
-  color: #f4d47a;
-  font-size: 42px;
-  margin: 15px 0;
-}
-
-.arabic {
-  font-size: 30px;
-  direction: rtl;
-  color: #f4d47a;
-}
-
-.photo {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #e5c36b;
-  margin: 20px;
-}
-
-p {
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-button {
-  background: #e5c36b;
-  color: #07152e;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 5px gold; }
-  to { text-shadow: 0 0 25px gold; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Dashboard</title>
 </head>
-
 <body>
 
-<div class="card">
+    <h1>Maintenance Management</h1>
 
-  <div class="moon">☪</div>
+    <h2>Welcome to our Maintenance Department</h2>
 
-  <h1>Fetaar remdan</h1>
-
-  <div class="arabic">
-    رمضان كريم
-  </div>
-
-  <img
-    src="my-picture.jpg"
-    alt="My picture"
-    class="photo"
-  >
-
-  <p>
-    May this holy month bring you
-    peace, happiness, blessings
-    and success.
-  </p>
-
-  <p class="arabic">
-    تقبل الله منا ومنكم صالح الأعمال
-  </p>
-
-  <button onclick="showMessage()">
-    Send my wishes ✨
-  </button>
-
-  <p id="message"></p>
-
-</div>
-
-<script>
-function showMessage() {
-  document.getElementById("message").textContent =
-    "Wishing you and your family a blessed Ramadan! 🌙";
-}
-</script>
+    <p>Preventive and Corrective Maintenance</p>
 
 </body>
 </html>
