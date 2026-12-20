@@ -1,196 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Preventive Maintenance</title>
+<title>Maintenance Dashboard Sidi Moussa</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
+:root {
+    --navy: #263c50;
+    --blue: #2867c7;
+    --background: #edf1f6;
+    --green: #29bd75;
+    --red: #e65b51;
+    --orange: #efa51f;
+}
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f6fa;
-    color: #243247;
+    background: var(--background);
+    color: #26384a;
+    font-size: 12px;
 }
 
-.sidebar {
-    position: fixed;
-    width: 230px;
-    height: 100vh;
-    background: #172b46;
-    padding: 25px 18px;
-    color: white;
-}
+/* HEADER */
 
-.sidebar h2 {
-    margin-bottom: 35px;
-}
-
-.sidebar a {
-    display: block;
-    color: #dce6f2;
-    text-decoration: none;
-    padding: 14px;
-    margin-bottom: 8px;
-    border-radius: 7px;
-}
-
-.sidebar a:hover,
-.sidebar a.active {
-    background: #29496f;
-}
-
-main {
-    margin-left: 230px;
-    padding: 30px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
-
-header h1 {
-    font-size: 27px;
-}
-
-.subtitle {
-    color: #7b8798;
-    margin-top: 8px;
-}
-
-button {
-    background: #2463a5;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #174a80;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.card, .panel {
+.top-header {
+    height: 44px;
     background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #172b4610;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    border-bottom: 1px solid #d9e0e8;
 }
 
-.card p {
-    color: #78869a;
-    font-size: 14px;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 15px;
 }
 
-.card h2 {
-    font-size: 28px;
-    margin-top: 12px;
+.logo {
+    color: #df4e4e;
+    font-size: 23px;
+}
+
+.user {
+    background: #f0f3f7;
+    padding: 7px 12px;
+    border-radius: 15px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    gap: 5px;
+    padding: 8px;
+    background: white;
+    overflow-x: auto;
+}
+
+.navigation a {
+    flex: 1;
+    min-width: 115px;
+    text-align: center;
+    text-decoration: none;
+    color: #3c4d5e;
+    padding: 11px 5px;
+    border: 1px solid #d6dce5;
+    border-radius: 5px;
+    background: #f4f6f9;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.navigation a.active,
+.navigation a:hover {
+    background: var(--blue);
+    color: white;
+}
+
+/* GENERAL */
+
+.container {
+    padding: 10px;
 }
 
 .panel {
-    margin-bottom: 25px;
+    background: white;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 5px rgba(20,40,60,.04);
 }
 
-.panel h3 {
-    margin-bottom: 20px;
+.panel-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.table-container {
+.muted {
+    color: #8793a0;
+}
+
+/* CHARTS */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 2fr;
+    gap: 12px;
+}
+
+.chart-card {
+    background: white;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 0;
+    text-align: center;
+}
+
+.chart-card h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.chart-box {
+    height: 130px;
+    position: relative;
+}
+
+.chart-box canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* BUTTONS */
+
+.btn {
+    padding: 7px 12px;
+    border: 1px solid #d4dce5;
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.btn:hover {
+    background: #edf3fa;
+}
+
+.btn-blue {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.btn-red {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+}
+
+.btn-green {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+/* FILTERS */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+input, select, textarea {
+    border: 1px solid #d6dee7;
+    border-radius: 5px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #b7d4f7;
+}
+
+textarea {
+    width: 100%;
+    min-width: 100px;
+    resize: vertical;
+    min-height: 38px;
+}
+
+/* TABLES */
+
+.table-wrapper {
     overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 650px;
-}
-
-th, td {
-    text-align: left;
-    padding: 15px 12px;
-    border-bottom: 1px solid #edf0f4;
-    font-size: 14px;
+    min-width: 1050px;
+    background: white;
 }
 
 th {
-    color: #7b8798;
-    background: #f8fafc;
+    background: var(--navy);
+    color: white;
+    padding: 10px 7px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+td {
+    border: 1px solid #e0e5eb;
+    padding: 7px;
+    text-align: center;
+    font-size: 11px;
+}
+
+tbody tr:hover {
+    background: #f2f7fc;
 }
 
 .status {
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
-    background: #e1f6e9;
-    color: #16834a;
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-weight: bold;
+    display: inline-block;
 }
 
-.warning {
-    background: #fff1d9;
-    color: #a76a00;
+.open {
+    background: #ffe0dc;
+    color: #d7473d;
 }
 
-.machine {
+.progress {
+    background: #fff0d1;
+    color: #b77a08;
+}
+
+.completed {
+    background: #d8f5e6;
+    color: #16894e;
+}
+
+.machine-photo {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+    margin: 5px auto;
+}
+
+.photo-cell {
+    min-width: 140px;
+}
+
+.photo-cell input {
+    width: 100%;
+    max-width: 125px;
+    font-size: 10px;
+}
+
+.delete-photo {
+    color: white;
+    background: var(--red);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+/* EQUIPMENT */
+
+.equipment-cell {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    text-align: left;
 }
 
-.machine img {
-    width: 65px;
-    height: 50px;
+.equipment-cell img {
+    width: 45px;
+    height: 40px;
     object-fit: cover;
-    border-radius: 7px;
+    border-radius: 5px;
 }
 
-.machine-info small {
-    display: block;
-    color: #7b8798;
-    margin-top: 5px;
+/* SECTION */
+
+section {
+    scroll-margin-top: 10px;
 }
 
-@media(max-width: 950px) {
-    .cards {
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .chart-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media(max-width: 650px) {
-    .sidebar {
-        position: static;
-        width: 100%;
-        height: auto;
-    }
-
-    main {
-        margin-left: 0;
-        padding: 18px;
-    }
-
-    .cards {
+    .chart-grid {
         grid-template-columns: 1fr 1fr;
     }
 
-    header {
-        align-items: flex-start;
-        gap: 15px;
-        flex-wrap: wrap;
+    .container {
+        padding: 6px;
+    }
+
+    .brand {
+        font-size: 12px;
     }
 }
 </style>
@@ -198,99 +347,289 @@ th {
 
 <body>
 
-<aside class="sidebar">
-    <h2>⚙ Maintenance</h2>
+<!-- HEADER -->
 
-    <a href="index.html">Dashboard</a>
-    <a href="preventive.html" class="active">Preventive Maintenance</a>
-    <a href="corrective.html">Corrective Maintenance</a>
-    <a href="equipment.html">Equipment</a>
-    <a href="workorders.html">Work Orders</a>
-    <a href="spareparts.html">Spare Parts</a>
-    <a href="reports.html">Reports</a>
-</aside>
-
-<main>
-
-<header>
-    <div>
-        <h1>Preventive Maintenance</h1>
-        <p class="subtitle">Planning and maintenance activities</p>
+<header class="top-header">
+    <div class="brand">
+        <span class="logo">▲</span>
+        <span>Maintenance Dashboard Sidi Moussa</span>
     </div>
-
-    <button onclick="alert('Add maintenance feature coming soon!')">
-        + Add Maintenance
-    </button>
+    <div class="user">👤 Admin</div>
 </header>
 
-<section class="cards">
+<!-- NAVIGATION -->
 
-    <div class="card">
-        <p>Total Scheduled</p>
-        <h2>35</h2>
+<nav class="navigation">
+    <a href="#dashboard" class="active">📊 Dashboard</a>
+    <a href="#preventive">🔧 Preventive Tasks</a>
+    <a href="#weekly">📅 Weekly Analysis</a>
+    <a href="#inventory">📦 Inventory</a>
+    <a href="#corrective">🛠 Maintenance Ticket</a>
+    <a href="#corrective">📋 Action Log</a>
+    <a href="#reports">📈 Ticket Report</a>
+    <a href="#reports">⚙ OEE</a>
+    <a href="#reports">🏭 Production Line View</a>
+</nav>
+
+<div class="container">
+
+<!-- DASHBOARD CHARTS -->
+
+<section id="dashboard">
+<div class="chart-grid">
+
+    <div class="chart-card">
+        <h4>Corrective Status (3)</h4>
+        <div class="chart-box">
+            <canvas id="correctiveChart"></canvas>
+        </div>
     </div>
 
-    <div class="card">
-        <p>Completed</p>
-        <h2>22</h2>
+    <div class="chart-card">
+        <h4>Preventive Status (111)</h4>
+        <div class="chart-box">
+            <canvas id="preventiveChart"></canvas>
+        </div>
     </div>
 
-    <div class="card">
-        <p>Upcoming</p>
-        <h2>9</h2>
+    <div class="chart-card">
+        <h4>Work Order Status</h4>
+        <div class="chart-box">
+            <canvas id="workChart"></canvas>
+        </div>
     </div>
 
-    <div class="card">
-        <p>Overdue</p>
-        <h2>4</h2>
+    <div class="chart-card">
+        <h4>Weekly Breakdown Flow</h4>
+        <div class="chart-box">
+            <canvas id="weeklyChart"></canvas>
+        </div>
     </div>
 
+</div>
 </section>
 
-<section class="panel">
-    <h3>Maintenance Schedule</h3>
+<!-- CORRECTIVE MAINTENANCE -->
 
-    <div class="table-container">
-    <table>
+<section id="corrective" class="panel">
+    <div class="panel-title">
+        <span>🛠 Corrective Maintenance</span>
+        <button class="btn btn-blue" onclick="addCorrective()">
+            + Add Breakdown
+        </button>
+    </div>
 
+    <div class="toolbar">
+        <select id="correctiveFilter" onchange="filterCorrective()">
+            <option value="All">All Machines</option>
+            <option>COMPRESSOR</option>
+            <option>CONVEYOR</option>
+            <option>PUMP</option>
+        </select>
+    </div>
+
+    <div class="table-wrapper">
+    <table id="correctiveTable">
         <thead>
             <tr>
-                <th>Equipment</th>
-                <th>Maintenance Task</th>
-                <th>Frequency</th>
-                <th>Due Date</th>
-                <th>Technician</th>
+                <th>Machine</th>
+                <th>Issue</th>
                 <th>Status</th>
+                <th>Operator</th>
+                <th>Duration</th>
+                <th>Spare Part</th>
+                <th>Observation</th>
+                <th>Before</th>
+                <th>After</th>
             </tr>
         </thead>
 
-        <tbody>
-
+        <tbody id="correctiveBody">
             <tr>
-                <td>Compressor</td>
-                <td>Oil and filter inspection</td>
-                <td>Monthly</td>
-                <td>25/12/2026</td>
+                <td>COMPRESSOR</td>
+                <td>Air pressure problem</td>
+                <td><span class="status open">Open</span></td>
                 <td>Technician 01</td>
-                <td><span class="status">Scheduled</span></td>
+                <td>2 hours</td>
+                <td>Filter</td>
+                <td><textarea placeholder="Write observation..."></textarea></td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
             </tr>
 
             <tr>
-                <td>Vacuum Pump</td>
-                <td>Check motor and bearings</td>
-                <td>Monthly</td>
-                <td>22/12/2026</td>
+                <td>CONVEYOR</td>
+                <td>Belt misalignment</td>
+                <td><span class="status progress">In Progress</span></td>
                 <td>Technician 02</td>
-                <td><span class="status warning">Upcoming</span></td>
+                <td>1 hour</td>
+                <td>None</td>
+                <td><textarea placeholder="Write observation..."></textarea></td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
             </tr>
 
             <tr>
-                <td>Conveyor</td>
-                <td>Check belt alignment</td>
-                <td>Weekly</td>
-                <td>18/12/2026</td>
+                <td>PUMP</td>
+                <td>Motor overheating</td>
+                <td><span class="status progress">In Progress</span></td>
                 <td>Technician 03</td>
-                <td><span class="status warning">Overdue</span></td>
+                <td>3 hours</td>
+                <td>Bearing</td>
+                <td><textarea placeholder="Write observation..."></textarea></td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<!-- PREVENTIVE MAINTENANCE -->
+
+<section id="preventive" class="panel">
+
+    <div class="panel-title">
+        <span>🔧 Preventive Maintenance</span>
+        <button class="btn btn-blue" onclick="addPreventive()">
+            + Add Task
+        </button>
+    </div>
+
+    <div class="toolbar">
+        <select id="equipmentFilter" onchange="filterPreventive()">
+            <option value="All">All Equipment</option>
+            <option>COMPRESSOR</option>
+            <option>CONVEYOR</option>
+            <option>PUMP</option>
+        </select>
+
+        <select id="statusFilter" onchange="filterPreventive()">
+            <option value="All">All Statuses</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Closed</option>
+        </select>
+
+        <input type="date" id="weekDate"
+               onchange="filterPreventive()">
+
+        <button class="btn" onclick="resetFilters()">
+            Reset Filters
+        </button>
+    </div>
+
+    <div class="table-wrapper">
+    <table id="preventiveTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Scheduled Date</th>
+                <th>Equipment</th>
+                <th>Installation</th>
+                <th>Status</th>
+                <th>Duration</th>
+                <th>Observations</th>
+                <th>Specialist</th>
+                <th>Before</th>
+                <th>After</th>
+            </tr>
+        </thead>
+
+        <tbody id="preventiveBody">
+
+            <tr data-equipment="COMPRESSOR" data-status="Open"
+                data-date="2026-12-21">
+                <td>PM001</td>
+                <td>21/12/2026</td>
+                <td>
+                    <div class="equipment-cell">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=150" alt="Compressor">
+                        COMPRESSOR
+                    </div>
+                </td>
+                <td>Atelier Poudre</td>
+                <td><span class="status open">Open</span></td>
+                <td>2 h</td>
+                <td><textarea placeholder="Observations..."></textarea></td>
+                <td>Mechanical Team</td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+            </tr>
+
+            <tr data-equipment="PUMP" data-status="In Progress"
+                data-date="2026-12-22">
+                <td>PM002</td>
+                <td>22/12/2026</td>
+                <td>
+                    <div class="equipment-cell">
+                        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=150" alt="Pump">
+                        VACUUM PUMP
+                    </div>
+                </td>
+                <td>Atelier Liquide</td>
+                <td><span class="status progress">In Progress</span></td>
+                <td>1 h</td>
+                <td><textarea placeholder="Observations..."></textarea></td>
+                <td>Mechanical Team</td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+            </tr>
+
+            <tr data-equipment="CONVEYOR" data-status="Closed"
+                data-date="2026-12-23">
+                <td>PM003</td>
+                <td>23/12/2026</td>
+                <td>
+                    <div class="equipment-cell">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=150" alt="Industrial machine">
+                        CONVEYOR
+                    </div>
+                </td>
+                <td>Atelier Poudre</td>
+                <td><span class="status completed">Closed</span></td>
+                <td>1.5 h</td>
+                <td><textarea placeholder="Observations..."></textarea></td>
+                <td>Mechanical Team</td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
+                <td class="photo-cell">
+                    <input type="file" accept="image/*" onchange="previewPhoto(this)">
+                    <div></div>
+                </td>
             </tr>
 
         </tbody>
@@ -298,34 +637,283 @@ th {
     </div>
 </section>
 
-<section class="panel">
-    <h3>Equipment Overview</h3>
+<!-- INVENTORY -->
 
-    <div class="machine">
-        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=300"
-             alt="Industrial machinery">
-
-        <div class="machine-info">
-            <strong>Air Compressor</strong>
-            <small>Preventive inspection · Monthly</small>
-        </div>
-    </div>
-
-    <br>
-
-    <div class="machine">
-        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=300"
-             alt="Industrial maintenance">
-
-        <div class="machine-info">
-            <strong>Industrial Equipment</strong>
-            <small>Mechanical inspection · Weekly</small>
-        </div>
-    </div>
-
+<section id="inventory" class="panel">
+    <div class="panel-title">📦 Spare Parts Inventory</div>
+    <p>Spare parts management will be connected in the next version.</p>
 </section>
 
-</main>
+<!-- REPORTS -->
+
+<section id="reports" class="panel">
+    <div class="panel-title">📈 Maintenance Reports</div>
+    <p>MTBF, MTTR, equipment availability and maintenance performance.</p>
+</section>
+
+</div>
+
+<script>
+
+// CHART SETTINGS
+
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            position: 'bottom',
+            labels: {
+                boxWidth: 8,
+                font: { size: 9 }
+            }
+        }
+    }
+};
+
+// CORRECTIVE CHART
+
+new Chart(document.getElementById('correctiveChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Open', 'In Progress'],
+        datasets: [{
+            data: [1, 2],
+            backgroundColor: ['#e65b51', '#efa51f'],
+            borderWidth: 0
+        }]
+    },
+    options: chartOptions
+});
+
+// PREVENTIVE CHART
+
+new Chart(document.getElementById('preventiveChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Open', 'In Progress', 'Closed'],
+        datasets: [{
+            data: [15, 20, 76],
+            backgroundColor: ['#e65b51', '#efa51f', '#29bd75'],
+            borderWidth: 0
+        }]
+    },
+    options: chartOptions
+});
+
+// WORK ORDER CHART
+
+new Chart(document.getElementById('workChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Open', 'In Progress', 'Closed'],
+        datasets: [{
+            data: [10, 20, 70],
+            backgroundColor: ['#e65b51', '#efa51f', '#29bd75'],
+            borderWidth: 0
+        }]
+    },
+    options: chartOptions
+});
+
+// WEEKLY BREAKDOWN CHART
+
+new Chart(document.getElementById('weeklyChart'), {
+    type: 'line',
+    data: {
+        labels: ['W01', 'W02', 'W03', 'W04', 'W05', 'W06'],
+        datasets: [{
+            label: 'Breakdowns',
+            data: [4, 7, 9, 12, 17, 5],
+            borderColor: '#36bc83',
+            backgroundColor: 'rgba(54,188,131,0.2)',
+            fill: true,
+            tension: 0.35
+        }]
+    },
+    options: {
+        ...chartOptions,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+
+// PHOTO UPLOAD
+
+function previewPhoto(input) {
+    const file = input.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        alert('Please select an image.');
+        input.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const cell = input.parentElement;
+        let image = cell.querySelector('img.uploaded-photo');
+
+        if (!image) {
+            image = document.createElement('img');
+            image.className = 'machine-photo uploaded-photo';
+            cell.appendChild(image);
+        }
+
+        image.src = e.target.result;
+
+        let remove = cell.querySelector('.delete-photo');
+
+        if (!remove) {
+            remove = document.createElement('button');
+            remove.className = 'delete-photo';
+            remove.textContent = '×';
+            remove.type = 'button';
+            remove.onclick = function() {
+                image.remove();
+                remove.remove();
+                input.value = '';
+            };
+            cell.appendChild(remove);
+        }
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// CORRECTIVE FILTER
+
+function filterCorrective() {
+    const selected = document.getElementById('correctiveFilter').value;
+
+    document.querySelectorAll('#correctiveBody tr').forEach(row => {
+        const machine = row.cells[0].textContent.trim();
+
+        row.style.display =
+            selected === 'All' || machine.includes(selected)
+            ? '' : 'none';
+    });
+}
+
+// PREVENTIVE FILTER
+
+function filterPreventive() {
+    const equipment = document.getElementById('equipmentFilter').value;
+    const status = document.getElementById('statusFilter').value;
+    const dateValue = document.getElementById('weekDate').value;
+
+    document.querySelectorAll('#preventiveBody tr').forEach(row => {
+
+        const rowEquipment = row.dataset.equipment;
+        const rowStatus = row.dataset.status;
+        const rowDate = row.dataset.date;
+
+        let show = true;
+
+        if (equipment !== 'All' && equipment !== rowEquipment) {
+            show = false;
+        }
+
+        if (status !== 'All' && status !== rowStatus) {
+            show = false;
+        }
+
+        // Select the Monday-to-Sunday week
+        if (dateValue) {
+            const selectedDate = new Date(dateValue + 'T12:00:00');
+            const day = selectedDate.getDay();
+            const mondayOffset = (day + 6) % 7;
+
+            const monday = new Date(selectedDate);
+            monday.setDate(selectedDate.getDate() - mondayOffset);
+
+            const sunday = new Date(monday);
+            sunday.setDate(monday.getDate() + 6);
+
+            const taskDate = new Date(rowDate + 'T12:00:00');
+
+            if (taskDate < monday || taskDate > sunday) {
+                show = false;
+            }
+        }
+
+        row.style.display = show ? '' : 'none';
+    });
+}
+
+function resetFilters() {
+    document.getElementById('equipmentFilter').value = 'All';
+    document.getElementById('statusFilter').value = 'All';
+    document.getElementById('weekDate').value = '';
+    filterPreventive();
+}
+
+// ADD PREVENTIVE TASK
+
+function addPreventive() {
+    const tbody = document.getElementById('preventiveBody');
+    const id = 'PM' + String(tbody.rows.length + 1).padStart(3, '0');
+
+    const row = tbody.insertRow();
+
+    row.dataset.equipment = 'COMPRESSOR';
+    row.dataset.status = 'Open';
+    row.dataset.date = new Date().toISOString().slice(0, 10);
+
+    row.innerHTML = `
+        <td>${id}</td>
+        <td>${new Date().toLocaleDateString('en-GB')}</td>
+        <td>COMPRESSOR</td>
+        <td>Atelier Poudre</td>
+        <td><span class="status open">Open</span></td>
+        <td>1 h</td>
+        <td><textarea placeholder="Observations..."></textarea></td>
+        <td>Mechanical Team</td>
+        <td class="photo-cell">
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+            <div></div>
+        </td>
+        <td class="photo-cell">
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+            <div></div>
+        </td>
+    `;
+
+    alert('New preventive task added.');
+}
+
+// ADD CORRECTIVE BREAKDOWN
+
+function addCorrective() {
+    const tbody = document.getElementById('correctiveBody');
+    const row = tbody.insertRow();
+
+    row.innerHTML = `
+        <td>NEW MACHINE</td>
+        <td>New breakdown</td>
+        <td><span class="status open">Open</span></td>
+        <td>Maintenance Team</td>
+        <td>0 h</td>
+        <td>None</td>
+        <td><textarea placeholder="Observation..."></textarea></td>
+        <td class="photo-cell">
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+            <div></div>
+        </td>
+        <td class="photo-cell">
+            <input type="file" accept="image/*" onchange="previewPhoto(this)">
+            <div></div>
+        </td>
+    `;
+
+    alert('New breakdown added.');
+}
+
+</script>
 
 </body>
 </html>
