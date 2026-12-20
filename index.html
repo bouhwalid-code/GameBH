@@ -4,53 +4,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maintenance Dashboard</title>
+
+    <title>SIKA | Maintenance Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="container">
+    <div class="dashboard">
 
-    <h1>Maintenance Dashboard</h1>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo">SIKA</div>
 
-    <!-- BUTTONS -->
-    <div class="buttons">
-        <label for="excelFile" class="upload-btn">
-            Upload Excel
-        </label>
+                <div>
+                    <h1>Maintenance Dashboard</h1>
+                    <p>SIDI MOUSSA | MAINTENANCE DEPARTMENT</p>
+                </div>
+            </div>
 
-        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+            <div class="status">
+                <span class="status-dot"></span>
+                Dashboard
+            </div>
+        </header>
 
-        <button id="cleanBtn">Clean List</button>
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <section class="welcome">
+                <div>
+                    <h2>Maintenance Records</h2>
+                    <p>Manage and analyze your maintenance activities.</p>
+                </div>
+            </section>
+
+            <!-- ACTION BUTTONS -->
+            <section class="actions">
+
+                <label for="excelFile" class="btn upload-btn">
+                    <span>↑</span> Upload Excel
+                </label>
+
+                <input
+                    type="file"
+                    id="excelFile"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+                <button id="cleanBtn" class="btn clear-btn">
+                    <span>×</span> Clear List
+                </button>
+
+            </section>
+
+            <!-- SEARCH FIELDS -->
+            <section class="filters">
+
+                <div class="search-box">
+                    <label for="searchInput">General Search</label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search machine, intervention..."
+                    >
+                </div>
+
+                <div class="search-box">
+                    <label for="weekSearch">Week Filter</label>
+
+                    <input
+                        type="number"
+                        id="weekSearch"
+                        min="1"
+                        max="53"
+                        placeholder="Enter week number..."
+                    >
+                </div>
+
+            </section>
+
+            <!-- TABLE INFORMATION -->
+            <section class="table-section">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Maintenance History</h3>
+                        <p id="fileName">No Excel file uploaded</p>
+                    </div>
+
+                    <div class="record-count">
+                        <span id="recordCount">0</span>
+                        Records
+                    </div>
+                </div>
+
+                <!-- EXCEL TABLE -->
+                <div class="table-container">
+
+                    <table id="excelTable">
+
+                        <thead id="tableHead"></thead>
+
+                        <tbody id="tableBody"></tbody>
+
+                    </table>
+
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📊</div>
+
+                        <h3>No maintenance records</h3>
+
+                        <p>
+                            Upload an Excel file to display
+                            your maintenance records here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            SIKA | SIDI MOUSSA
+            <span>Maintenance Department</span>
+        </footer>
+
     </div>
 
-    <!-- SEARCH -->
-    <div class="searches">
-        <input type="text" id="searchInput"
-               placeholder="Search in Excel table...">
+    <!-- EXCEL LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
-        <input type="number" id="weekSearch"
-               placeholder="Search by week...">
-    </div>
-
-    <!-- EXCEL DISPLAY -->
-    <div class="excel-display">
-
-        <h2>Maintenance Records</h2>
-
-        <div class="table-container">
-            <table id="excelTable">
-                <thead id="tableHead"></thead>
-                <tbody id="tableBody"></tbody>
-            </table>
-        </div>
-
-    </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
